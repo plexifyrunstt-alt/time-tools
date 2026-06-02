@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Time Tools</title>
+  <link rel="stylesheet" href="style.css">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <div id="welcomeScreen">
+    <div class="main-card">
+      <div class="logo">⏱</div>
+      <h1>Hi, what would you like us to call you?</h1>
+      <input type="text" id="nameInput" placeholder="Type your name">
+      <button onclick="startApp()">Start →</button>
+    </div>
+  </div>
+
+  <div id="menuScreen" style="display: none;">
+    <div class="menu-card">
+      <h1 id="menuGreeting">Hi User, where would you like to start?</h1>
+      <p>Choose a tool below</p>
+
+      <div class="choice-grid">
+        <div class="choice countdown-choice" onclick="showTool('countdownScreen')">
+          <div class="choice-icon">⏳</div>
+          <h2>Countdown</h2>
+          <p>Count down to a time.</p>
+        </div>
+
+        <div class="choice stopwatch-choice" onclick="showTool('stopwatchScreen')">
+          <div class="choice-icon">⏱</div>
+          <h2>Stopwatch</h2>
+          <p>Includes milliseconds.</p>
+        </div>
+
+        <div class="choice timer-choice" onclick="showTool('timerScreen')">
+          <div class="choice-icon">⏲</div>
+          <h2>Timer</h2>
+          <p>Set a timer.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="countdownScreen" class="tool-screen" style="display: none;">
+    <section>
+      <h2>Countdown</h2>
+      <p>Choose a timezone and pick a time.</p>
+
+      <select id="timezoneSelect" onchange="updateTimezoneClock()">
+        <option value="America/New_York">EST / EDT - Eastern</option>
+        <option value="America/Chicago">CST / CDT - Central</option>
+        <option value="America/Denver">MST / MDT - Mountain</option>
+        <option value="America/Los_Angeles">PST / PDT - Pacific</option>
+        <option value="America/Anchorage">AKST / AKDT - Alaska</option>
+        <option value="Pacific/Honolulu">HST - Hawaii</option>
+        <option value="Europe/London">GMT / BST - London</option>
+        <option value="Europe/Paris">CET / CEST - Paris</option>
+        <option value="Asia/Tokyo">JST - Tokyo</option>
+      </select>
+
+      <div id="timezoneClock">EST 9:24 PM</div>
+
+      <input type="time" id="targetTime">
+      <button onclick="startCountdown()">Start Countdown</button>
+
+      <h3 id="countdown">Please pick a time.</h3>
+
+      <button class="back-btn" onclick="goBack()">← Back</button>
+    </section>
+  </div>
+
+  <div id="stopwatchScreen" class="tool-screen" style="display: none;">
+    <section>
+      <h2>Stopwatch</h2>
+      <p>Now with milliseconds.</p>
+
+      <h3 id="stopwatch">00:00:00.000</h3>
+
+      <button onclick="startStopwatch()">Start</button>
+      <button onclick="stopStopwatch()">Stop</button>
+      <button onclick="resetStopwatch()">Reset</button>
+
+      <br>
+      <button class="back-btn" onclick="goBack()">← Back</button>
+    </section>
+  </div>
+
+  <div id="timerScreen" class="tool-screen" style="display: none;">
+    <section>
+      <h2>Timer</h2>
+      <p>Enter minutes and start the timer.</p>
+
+      <input type="number" id="timerMinutes" placeholder="Minutes">
+      <button onclick="startTimer()">Start Timer</button>
+
+      <h3 id="timer">00:00</h3>
+
+      <button class="back-btn" onclick="goBack()">← Back</button>
+    </section>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
